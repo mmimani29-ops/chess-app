@@ -1,0 +1,66 @@
+name: Build Chess APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Add Android platform & sync
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Generate Custom Chess App Icon
+        run: |
+          sudo apt-get update && sudo apt-get install -y librsvg2-bin imagemagick
+          cat << 'EOF' > icon.svg
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <rect width="512" height="512" rx="108" fill="#769656"/>
+            <g transform="translate(76, 76) scale(8)">
+              <path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.04-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.99-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.99 2.5-3c1 0 1 3 1 3" fill="#ffffff" stroke="#1c1f1b" stroke-width="1.5" stroke-linejoin="round"/>
+            </g>
+          </svg>
+          EOF
+          rsvg-convert -w 512 -h 512 icon.svg -o icon.png
+          for dir in mipmap-mdpi:48 mipmap-hdpi:72 mipmap-xhdpi:96 mipmap-xxhdpi:144 mipmap-xxxhdpi:192; do
+            name="${dir%%:*}"
+            size="${dir##*:}"
+            mkdir -p "android/app/src/main/res/$name"
+            convert icon.png -resize "${size}x${size}" "android/app/src/main/res/$name/ic_launcher.png"
+            convert icon.png -resize "${size}x${size}" "android/app/src/main/res/$name/ic_launcher_round.png"
+            convert icon.png -resize "${size}x${size}" "android/app/src/main/res/$name/ic_launcher_foreground.png"
+          done
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Chess-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
