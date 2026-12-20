@@ -1,0 +1,9 @@
+{
+  "appId": "com.madhav.chess",
+  "appName": "Chess",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#1c1f1b"
+  }
+}
