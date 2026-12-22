@@ -46,21 +46,6 @@
     --shadow: 4px 4px 0px #000000;
   }
 
-  /* Turn change par poora box orange nahi chamkega — sirf avatar ring highlight hoga */
-  body.theme-brutalist .strip.turn-strip {
-    background: var(--surface);
-    color: var(--text);
-  }
-  body.theme-brutalist .strip.turn-strip .p-name,
-  body.theme-brutalist .strip.turn-strip .p-sub,
-  body.theme-brutalist .strip.turn-strip .cap-group {
-    color: var(--text);
-  }
-  body.theme-brutalist .avatar.active-turn {
-    border: 2.5px solid #f2e5ce;
-    box-shadow: 0 0 0 3px #d94f1c;
-  }
-
   * {
     box-sizing: border-box;
     margin: 0;
@@ -413,8 +398,10 @@
     gap: 8px;
     border-radius: 10px;
   }
-  body.theme-brutalist .strip {
-    background: var(--surface);
+  body.theme-brutalist .strip,
+  body.theme-brutalist .strip.turn-strip {
+    background: #f2e5ce;
+    color: #141210;
     border: 2.5px solid #000;
     border-radius: 4px;
     box-shadow: 3px 3px 0 #000;
@@ -438,18 +425,30 @@
     transition: box-shadow .18s ease, border-color .18s ease;
   }
   body.theme-brutalist .avatar {
-    border: 2.5px solid #000;
+    border: 2.5px solid #141210;
     border-radius: 4px;
   }
   .avatar.black { background: #141210; color: #f2e5ce; }
   .avatar.white { background: #f2e5ce; color: #141210; }
+  body.theme-brutalist .avatar.white { background: #d9c7a7; color: #141210; }
+
   .avatar.active-turn {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px rgba(130, 163, 95, 0.28);
   }
+  body.theme-brutalist .avatar.active-turn {
+    border: 2.5px solid #141210;
+    box-shadow: 0 0 0 3px #c84b1a;
+  }
+
   .p-name { font-size: 14px; font-weight: 800; color: var(--text); }
-  body.theme-brutalist .p-name { text-transform: uppercase; letter-spacing: .5px; }
+  body.theme-brutalist .p-name {
+    color: #141210;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
   .p-sub { font-size: 11px; color: var(--muted); margin-top: 1px; font-weight: 600; }
+  body.theme-brutalist .p-sub { color: #5b5245; }
 
   .cap-tray {
     display: flex;
@@ -468,6 +467,8 @@
     color: var(--text);
     opacity: .9;
   }
+  body.theme-brutalist .cap-group { color: #141210; opacity: 1; }
+
   .mat-score {
     font-size: 11.5px;
     font-weight: 800;
@@ -534,6 +535,13 @@
     pointer-events: none;
     z-index: 1;
   }
+  /* High-contrast Check Highlight for Brutalist orange squares */
+  body.theme-brutalist .sq.check::before {
+    background: rgba(255, 208, 0, 0.48);
+    box-shadow: inset 0 0 0 4px #ffd000;
+    border: 1.5px solid #141210;
+  }
+
   .sq .piece {
     width: 89%;
     height: 89%;
@@ -561,6 +569,12 @@
     border: 4px solid rgba(18, 22, 16, 0.32);
     z-index: 3;
     pointer-events: none;
+  }
+  body.theme-brutalist .sq.hint::before {
+    background: rgba(20, 18, 16, 0.56);
+  }
+  body.theme-brutalist .sq.capture::before {
+    border: 4px solid rgba(20, 18, 16, 0.56);
   }
 
   .coord-r {
@@ -957,12 +971,23 @@ const LVL_NAMES = {
 document.getElementById('startLogo').innerHTML = pieceSVG('wn').replace('class="piece"', 'width="42" height="42"');
 document.getElementById('topLogo').innerHTML = pieceSVG('wn').replace('class="piece"', 'width="20" height="20"');
 
-// ================= THEME SWITCH (Start Screen Only) =================
+// ================= THEME SWITCH + CAPACITOR STATUS BAR SYNC =================
 let currentTheme = localStorage.getItem('chess_theme') || 'classic';
+function syncSystemBars(color) {
+  const meta = document.getElementById('metaTheme');
+  if (meta) meta.setAttribute('content', color);
+  if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.StatusBar) {
+    const sb = window.Capacitor.Plugins.StatusBar;
+    sb.setOverlaysWebView({ overlay: true }).catch(() => {});
+    sb.setBackgroundColor({ color }).catch(() => {});
+    sb.setStyle({ style: 'DARK' }).catch(() => {});
+  }
+}
+
 function applyTheme(theme) {
   currentTheme = theme === 'brutalist' ? 'brutalist' : 'classic';
   document.body.classList.toggle('theme-brutalist', currentTheme === 'brutalist');
-  document.getElementById('metaTheme').setAttribute('content', currentTheme === 'brutalist' ? '#181614' : '#1c1f1b');
+  syncSystemBars(currentTheme === 'brutalist' ? '#181614' : '#1c1f1b');
   localStorage.setItem('chess_theme', currentTheme);
   drawDial();
 }
