@@ -5,5 +5,12 @@
   "bundledWebRuntime": false,
   "android": {
     "backgroundColor": "#1c1f1b"
+  },
+  "plugins": {
+    "StatusBar": {
+      "overlaysWebView": true,
+      "style": "DARK",
+      "backgroundColor": "#1c1f1b"
+    }
   }
 }
