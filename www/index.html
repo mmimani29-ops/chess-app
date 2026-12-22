@@ -1155,19 +1155,94 @@ dialWrap.addEventListener('pointercancel', () => { draggingDial = false; });
 
 applyTheme(currentTheme);
 
-// ================= CHESS ENGINE =================
+// ================= CHESS ENGINE (UPGRADED) =================
 const VAL = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
 const UNI = { wp:'♙', wn:'♘', wb:'♗', wr:'♖', wq:'♕', bp:'♟', bn:'♞', bb:'♝', br:'♜', bq:'♛' };
 const FILES = 'abcdefgh';
 
+// Piece-Square Tables (White's perspective, Black auto-mirrors)
 const PST_PAWN = [
-  [0,0,0,0,0,0,0,0],[50,50,50,50,50,50,50,50],[10,10,20,30,30,20,10,10],[5,5,10,27,27,10,5,5],
-  [0,0,0,22,22,0,0,0],[5,-5,-10,0,0,-10,-5,5],[5,10,10,-20,-20,10,10,5],[0,0,0,0,0,0,0,0]
+  [0,0,0,0,0,0,0,0],
+  [50,50,50,50,50,50,50,50],
+  [10,10,20,30,30,20,10,10],
+  [5,5,10,27,27,10,5,5],
+  [0,0,0,22,22,0,0,0],
+  [5,-5,-10,0,0,-10,-5,5],
+  [5,10,10,-20,-20,10,10,5],
+  [0,0,0,0,0,0,0,0]
 ];
 const PST_KNIGHT = [
-  [-50,-40,-30,-30,-30,-30,-40,-50],[-40,-20,0,0,0,0,-20,-40],[-30,0,10,15,15,10,0,-30],[-30,5,15,20,20,15,5,-30],
-  [-30,0,15,20,20,15,0,-30],[-30,5,10,15,15,10,5,-30],[-40,-20,0,5,5,0,-20,-40],[-50,-40,-30,-30,-30,-30,-40,-50]
+  [-50,-40,-30,-30,-30,-30,-40,-50],
+  [-40,-20,0,0,0,0,-20,-40],
+  [-30,0,10,15,15,10,0,-30],
+  [-30,5,15,20,20,15,5,-30],
+  [-30,0,15,20,20,15,0,-30],
+  [-30,5,10,15,15,10,5,-30],
+  [-40,-20,0,5,5,0,-20,-40],
+  [-50,-40,-30,-30,-30,-30,-40,-50]
 ];
+const PST_BISHOP = [
+  [-20,-10,-10,-10,-10,-10,-10,-20],
+  [-10,0,0,0,0,0,0,-10],
+  [-10,0,5,10,10,5,0,-10],
+  [-10,5,5,10,10,5,5,-10],
+  [-10,0,10,10,10,10,0,-10],
+  [-10,10,10,10,10,10,10,-10],
+  [-10,5,0,0,0,0,5,-10],
+  [-20,-10,-10,-10,-10,-10,-10,-20]
+];
+const PST_ROOK = [
+  [0,0,0,0,0,0,0,0],
+  [5,10,10,10,10,10,10,5],
+  [-5,0,0,0,0,0,0,-5],
+  [-5,0,0,0,0,0,0,-5],
+  [-5,0,0,0,0,0,0,-5],
+  [-5,0,0,0,0,0,0,-5],
+  [-5,0,0,0,0,0,0,-5],
+  [0,0,0,5,5,0,0,0]
+];
+const PST_QUEEN = [
+  [-20,-10,-10,-5,-5,-10,-10,-20],
+  [-10,0,0,0,0,0,0,-10],
+  [-10,0,5,5,5,5,0,-10],
+  [-5,0,5,5,5,5,0,-5],
+  [0,0,5,5,5,5,0,-5],
+  [-10,5,5,5,5,5,0,-10],
+  [-10,0,5,0,0,0,0,-10],
+  [-20,-10,-10,-5,-5,-10,-10,-20]
+];
+const PST_KING_MID = [
+  [-30,-40,-40,-50,-50,-40,-40,-30],
+  [-30,-40,-40,-50,-50,-40,-40,-30],
+  [-30,-40,-40,-50,-50,-40,-40,-30],
+  [-30,-40,-40,-50,-50,-40,-40,-30],
+  [-20,-30,-30,-40,-40,-30,-30,-20],
+  [-10,-20,-20,-20,-20,-20,-20,-10],
+  [20,20,0,0,0,0,20,20],
+  [20,30,10,0,0,10,30,20]
+];
+
+// Simple Opening Book (Active for Lvl 3 to 7)
+const OPENING_BOOK = {
+  '': ['e4', 'd4', 'c4', 'Nf3'],
+  'e4': ['e5', 'c5', 'e6', 'c6'],
+  'd4': ['d5', 'Nf6', 'e6'],
+  'c4': ['e5', 'Nf6', 'c5'],
+  'Nf3': ['d5', 'Nf6', 'c5'],
+  'e4 e5': ['Nf3', 'Nc3', 'Bc4'],
+  'e4 e5 Nf3': ['Nc6', 'Nf6'],
+  'e4 e5 Nf3 Nc6': ['Bc4', 'Bb5', 'd4'],
+  'e4 e5 Nf3 Nc6 Bc4': ['Bc5', 'Nf6'],
+  'e4 e5 Nf3 Nc6 Bb5': ['a6', 'Nf6'],
+  'e4 c5': ['Nf3', 'Nc3'],
+  'e4 c5 Nf3': ['d6', 'Nc6', 'e6'],
+  'e4 e6': ['d4', 'Nf3'],
+  'e4 c6': ['d4', 'Nc3'],
+  'd4 d5': ['c4', 'Nf3', 'Bf4'],
+  'd4 d5 c4': ['e6', 'c6', 'dxc4'],
+  'd4 Nf6': ['c4', 'Nf3', 'Bf4'],
+  'd4 Nf6 c4': ['e6', 'g6']
+};
 
 let game = new Chess();
 let chosenSide = 'w', playerColor = 'w', flipped = false;
@@ -1196,38 +1271,115 @@ function stopTimer() {
 
 function sqName(r, c) { return FILES[c] + (8 - r); }
 
+function getBookMove() {
+  const hist = game.history();
+  if (hist.length > 4) return null;
+  const key = hist.join(' ');
+  const options = OPENING_BOOK[key];
+  if (!options || !options.length) return null;
+  const legal = game.moves({ verbose: true });
+  const valid = options.map(san => legal.find(m => m.san === san)).filter(Boolean);
+  if (!valid.length) return null;
+  return valid[Math.floor(Math.random() * valid.length)];
+}
+
 function evaluateBoard() {
   let score = 0;
+  let wBishops = 0, bBishops = 0;
   const b = game.board();
-  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-    const p = b[r][c];
-    if (!p) continue;
-    const isW = p.color === 'w';
-    const pr = isW ? r : 7 - r;
-    let bonus = 0;
-    if (p.type === 'p') bonus = PST_PAWN[pr][c];
-    else if (p.type === 'n') bonus = PST_KNIGHT[pr][c];
-    else if (p.type !== 'k') bonus = ((3.5 - Math.abs(3.5 - r)) + (3.5 - Math.abs(3.5 - c))) * 5;
-    const v = VAL[p.type] + bonus;
-    score += isW ? v : -v;
+
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      const p = b[r][c];
+      if (!p) continue;
+      const isW = p.color === 'w';
+      const pr = isW ? r : 7 - r;
+      let bonus = 0;
+
+      if (p.type === 'p') bonus = PST_PAWN[pr][c];
+      else if (p.type === 'n') bonus = PST_KNIGHT[pr][c];
+      else if (p.type === 'b') {
+        bonus = PST_BISHOP[pr][c];
+        if (isW) wBishops++; else bBishops++;
+      } else if (p.type === 'r') bonus = PST_ROOK[pr][c];
+      else if (p.type === 'q') bonus = PST_QUEEN[pr][c];
+      else if (p.type === 'k') bonus = PST_KING_MID[pr][c];
+
+      const v = VAL[p.type] + bonus;
+      score += isW ? v : -v;
+    }
   }
+
+  // Bishop pair bonus
+  if (wBishops >= 2) score += 30;
+  if (bBishops >= 2) score -= 30;
+
   return score;
 }
 
-function minimax(depth, alpha, beta, isMax) {
-  if (depth === 0 || game.game_over()) {
+// Fast MVV-LVA move ordering (Captures & promotions first)
+function scoreMove(m) {
+  let s = 0;
+  if (m.captured) s += 10 * VAL[m.captured] - VAL[m.piece];
+  if (m.promotion) s += VAL[m.promotion];
+  if (m.flags.includes('k') || m.flags.includes('q')) s += 40;
+  return s;
+}
+
+// Quiescence Search: stops big capture blunders at the end of search
+function quiescence(alpha, beta, isMax, qDepth = 0) {
+  const standPat = evaluateBoard();
+  if (qDepth >= 2) return standPat;
+
+  if (isMax) {
+    if (standPat >= beta) return beta;
+    if (standPat > alpha) alpha = standPat;
+  } else {
+    if (standPat <= alpha) return alpha;
+    if (standPat < beta) beta = standPat;
+  }
+
+  const caps = game.moves({ verbose: true }).filter(m => m.captured || m.promotion);
+  caps.sort((a, b) => scoreMove(b) - scoreMove(a));
+
+  if (isMax) {
+    for (const m of caps) {
+      game.move(m);
+      const sc = quiescence(alpha, beta, false, qDepth + 1);
+      game.undo();
+      if (sc >= beta) return beta;
+      if (sc > alpha) alpha = sc;
+    }
+    return alpha;
+  } else {
+    for (const m of caps) {
+      game.move(m);
+      const sc = quiescence(alpha, beta, true, qDepth + 1);
+      game.undo();
+      if (sc <= alpha) return alpha;
+      if (sc < beta) beta = sc;
+    }
+    return beta;
+  }
+}
+
+function minimax(depth, alpha, beta, isMax, useQuiescence) {
+  if (game.game_over()) {
     if (game.in_checkmate()) return isMax ? -99999 - depth : 99999 + depth;
     if (game.in_draw() || game.in_stalemate() || game.in_threefold_repetition()) return 0;
-    return evaluateBoard();
   }
+  if (depth === 0) {
+    return useQuiescence ? quiescence(alpha, beta, isMax, 0) : evaluateBoard();
+  }
+
   const moves = game.moves({ verbose: true });
-  moves.sort((a, b) => (b.captured ? VAL[b.captured] : 0) - (a.captured ? VAL[a.captured] : 0));
+  moves.sort((a, b) => scoreMove(b) - scoreMove(a));
 
   if (isMax) {
     let best = -Infinity;
     for (const m of moves) {
       game.move(m);
-      const sc = minimax(depth - 1, alpha, beta, false);
+      const sc = minimax(depth - 1, alpha, beta, false, useQuiescence);
       game.undo();
       if (sc > best) best = sc;
       if (sc > alpha) alpha = sc;
@@ -1238,7 +1390,7 @@ function minimax(depth, alpha, beta, isMax) {
     let best = Infinity;
     for (const m of moves) {
       game.move(m);
-      const sc = minimax(depth - 1, alpha, beta, true);
+      const sc = minimax(depth - 1, alpha, beta, true, useQuiescence);
       game.undo();
       if (sc < best) best = sc;
       if (sc < beta) beta = sc;
@@ -1252,47 +1404,58 @@ function aiMove() {
   if (game.game_over()) return;
   aiThinking = true;
   render();
-  const delay = aiLevel >= 5 ? 520 : 360;
+  const delay = aiLevel >= 5 ? 300 : 320;
+
   setTimeout(() => {
     if (game.game_over() || game.turn() === playerColor) { aiThinking = false; render(); return; }
     const moves = game.moves({ verbose: true });
     if (!moves.length) { checkEnd(); aiThinking = false; return; }
 
-    let chosen;
-    if (aiLevel === 1) {
-      const caps = moves.filter(m => m.captured);
-      chosen = (caps.length && Math.random() < 0.65)
-        ? caps[Math.floor(Math.random() * caps.length)]
-        : moves[Math.floor(Math.random() * moves.length)];
-    } else {
-      let depth = 1, jitterRange = 0;
-      if (aiLevel === 2) { depth = 1; jitterRange = 12; }
-      else if (aiLevel === 3) { depth = 2; jitterRange = 12; }
-      else if (aiLevel === 4) { depth = 2; jitterRange = 0; }
-      else if (aiLevel === 5) {
-        if (Math.random() < 0.60) { depth = 2; jitterRange = 0; }
-        else { depth = 3; jitterRange = 10; }
-      } else if (aiLevel === 6) {
-        if (Math.random() < 0.30) { depth = 2; jitterRange = 0; }
-        else { depth = 3; jitterRange = 12; }
-      } else {
-        depth = 3; jitterRange = 12;
-      }
+    let chosen = null;
 
-      const isMax = game.turn() === 'w';
-      let bestScore = isMax ? -Infinity : Infinity;
-      let bestMove = moves[0];
-      for (const m of moves) {
-        game.move(m);
-        const jitter = jitterRange ? (Math.random() * (jitterRange * 2) - jitterRange) : 0;
-        const sc = minimax(depth - 1, -Infinity, Infinity, !isMax) + jitter;
-        game.undo();
-        if ((isMax && sc > bestScore) || (!isMax && sc < bestScore)) {
-          bestScore = sc;
-          bestMove = m;
+    // Use Opening Book for Lvl 3+
+    if (aiLevel >= 3) {
+      chosen = getBookMove();
+    }
+
+    if (!chosen) {
+      if (aiLevel === 1) {
+        const caps = moves.filter(m => m.captured);
+        chosen = (caps.length && Math.random() < 0.65)
+          ? caps[Math.floor(Math.random() * caps.length)]
+          : moves[Math.floor(Math.random() * moves.length)];
+      } else {
+        let depth = 1, jitterRange = 0, useQ = false;
+        if (aiLevel === 2) { depth = 1; jitterRange = 18; useQ = false; }
+        else if (aiLevel === 3) { depth = 2; jitterRange = 14; useQ = false; }
+        else if (aiLevel === 4) { depth = 2; jitterRange = 0;  useQ = true;  }
+        else if (aiLevel === 5) {
+          if (Math.random() < 0.55) { depth = 2; jitterRange = 0; useQ = true; }
+          else { depth = 3; jitterRange = 10; useQ = true; }
+        } else if (aiLevel === 6) {
+          if (Math.random() < 0.25) { depth = 2; jitterRange = 0; useQ = true; }
+          else { depth = 3; jitterRange = 8; useQ = true; }
+        } else {
+          depth = 3; jitterRange = 4; useQ = true;
         }
+
+        const isMax = game.turn() === 'w';
+        moves.sort((a, b) => scoreMove(b) - scoreMove(a));
+
+        let bestScore = isMax ? -Infinity : Infinity;
+        let bestMove = moves[0];
+        for (const m of moves) {
+          game.move(m);
+          const jitter = jitterRange ? (Math.random() * (jitterRange * 2) - jitterRange) : 0;
+          const sc = minimax(depth - 1, -Infinity, Infinity, !isMax, useQ) + jitter;
+          game.undo();
+          if ((isMax && sc > bestScore) || (!isMax && sc < bestScore)) {
+            bestScore = sc;
+            bestMove = m;
+          }
+        }
+        chosen = bestMove;
       }
-      chosen = bestMove;
     }
 
     const mv = game.move(chosen);
