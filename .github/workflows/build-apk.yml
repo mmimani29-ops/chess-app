@@ -32,7 +32,7 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Match Status & Navigation Bar Colors
+      - name: Match Status & Navigation Bar Colors (Edge-to-Edge)
         run: |
           mkdir -p android/app/src/main/res/values
           cat << 'EOF' > android/app/src/main/res/values/styles.xml
@@ -43,20 +43,24 @@ jobs:
                   <item name="colorPrimaryDark">#1c1f1b</item>
                   <item name="colorAccent">#82a35f</item>
                   <item name="android:windowBackground">#1c1f1b</item>
-                  <item name="android:statusBarColor">#1c1f1b</item>
-                  <item name="android:navigationBarColor">#1c1f1b</item>
+                  <item name="android:statusBarColor">@android:color/transparent</item>
+                  <item name="android:navigationBarColor">@android:color/transparent</item>
                   <item name="android:windowLightStatusBar">false</item>
                   <item name="android:windowLightNavigationBar">false</item>
+                  <item name="android:windowTranslucentNavigation">true</item>
+                  <item name="android:enforceNavigationBarContrast">false</item>
               </style>
               <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.NoActionBar">
                   <item name="windowActionBar">false</item>
                   <item name="windowNoTitle">true</item>
                   <item name="android:background">#1c1f1b</item>
                   <item name="android:windowBackground">#1c1f1b</item>
-                  <item name="android:statusBarColor">#1c1f1b</item>
-                  <item name="android:navigationBarColor">#1c1f1b</item>
+                  <item name="android:statusBarColor">@android:color/transparent</item>
+                  <item name="android:navigationBarColor">@android:color/transparent</item>
                   <item name="android:windowLightStatusBar">false</item>
                   <item name="android:windowLightNavigationBar">false</item>
+                  <item name="android:windowTranslucentNavigation">true</item>
+                  <item name="android:enforceNavigationBarContrast">false</item>
               </style>
               <style name="AppTheme.NoActionBarLaunch" parent="AppTheme.NoActionBar">
                   <item name="android:windowBackground">#1c1f1b</item>
