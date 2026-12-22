@@ -400,11 +400,11 @@
   }
   body.theme-brutalist .strip,
   body.theme-brutalist .strip.turn-strip {
-    background: #f2e5ce;
-    color: #141210;
-    border: 2.5px solid #000;
+    background: var(--bg);
+    color: var(--text);
+    border: 2.5px solid #2e2a26;
     border-radius: 4px;
-    box-shadow: 3px 3px 0 #000;
+    box-shadow: none;
   }
 
   .player {
@@ -425,30 +425,31 @@
     transition: box-shadow .18s ease, border-color .18s ease;
   }
   body.theme-brutalist .avatar {
-    border: 2.5px solid #141210;
+    border: 2.5px solid #000;
     border-radius: 4px;
   }
   .avatar.black { background: #141210; color: #f2e5ce; }
   .avatar.white { background: #f2e5ce; color: #141210; }
-  body.theme-brutalist .avatar.white { background: #d9c7a7; color: #141210; }
+  body.theme-brutalist .avatar.black { background: #26221e; color: #f2e5ce; }
+  body.theme-brutalist .avatar.white { background: #f2e5ce; color: #141210; }
 
   .avatar.active-turn {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px rgba(130, 163, 95, 0.28);
   }
   body.theme-brutalist .avatar.active-turn {
-    border: 2.5px solid #141210;
-    box-shadow: 0 0 0 3px #c84b1a;
+    border: 2.5px solid #f2e5ce;
+    box-shadow: 0 0 0 3px #d94f1c;
   }
 
   .p-name { font-size: 14px; font-weight: 800; color: var(--text); }
   body.theme-brutalist .p-name {
-    color: #141210;
+    color: var(--text);
     text-transform: uppercase;
     letter-spacing: .5px;
   }
   .p-sub { font-size: 11px; color: var(--muted); margin-top: 1px; font-weight: 600; }
-  body.theme-brutalist .p-sub { color: #5b5245; }
+  body.theme-brutalist .p-sub { color: var(--muted); }
 
   .cap-tray {
     display: flex;
@@ -467,8 +468,7 @@
     color: var(--text);
     opacity: .9;
   }
-  body.theme-brutalist .cap-group { color: #141210; opacity: 1; }
-
+  body.theme-brutalist .cap-group { color: var(--text); opacity: .9; }
   .mat-score {
     font-size: 11.5px;
     font-weight: 800;
