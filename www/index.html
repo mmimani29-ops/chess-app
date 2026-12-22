@@ -29,21 +29,36 @@
   }
 
   body.theme-brutalist {
-    --bg: #f4efe6;
-    --surface: #fffdf7;
-    --surface-2: #ebe3d3;
-    --sq-light: #f4efe6;
-    --sq-dark: #d94f1c;
-    --last-move: rgba(255, 204, 0, 0.52);
-    --selected: rgba(24, 24, 24, 0.28);
+    --bg: #181614;
+    --surface: #221f1c;
+    --surface-2: #2e2a26;
+    --sq-light: #f2e5ce;
+    --sq-dark: #c84b1a;
+    --last-move: rgba(242, 183, 5, 0.45);
+    --selected: rgba(242, 229, 206, 0.35);
     --accent: #d94f1c;
     --accent-dark: #b43c10;
     --accent-ink: #fffdf7;
-    --border: #111111;
-    --text: #111111;
-    --muted: #4b473f;
+    --border: #0e0d0c;
+    --text: #f2e5ce;
+    --muted: #a69b8d;
     --radius: 4px;
-    --shadow: 4px 4px 0px #111111;
+    --shadow: 4px 4px 0px #000000;
+  }
+
+  /* Turn change par poora box orange nahi chamkega — sirf avatar ring highlight hoga */
+  body.theme-brutalist .strip.turn-strip {
+    background: var(--surface);
+    color: var(--text);
+  }
+  body.theme-brutalist .strip.turn-strip .p-name,
+  body.theme-brutalist .strip.turn-strip .p-sub,
+  body.theme-brutalist .strip.turn-strip .cap-group {
+    color: var(--text);
+  }
+  body.theme-brutalist .avatar.active-turn {
+    border: 2.5px solid #f2e5ce;
+    box-shadow: 0 0 0 3px #d94f1c;
   }
 
   * {
@@ -98,9 +113,9 @@
     box-shadow: var(--shadow);
   }
   body.theme-brutalist .theme-toggle {
-    border: 2.5px solid #111;
+    border: 2.5px solid #000;
     border-radius: 4px;
-    box-shadow: 3px 3px 0 #111;
+    box-shadow: 3px 3px 0 #000;
   }
   .theme-toggle:active { transform: scale(.94); }
 
@@ -131,9 +146,9 @@
   }
   body.theme-brutalist .logo-box {
     background: #d94f1c;
-    border: 3px solid #111;
+    border: 3px solid #000;
     border-radius: 4px;
-    box-shadow: 4px 4px 0 #111;
+    box-shadow: 4px 4px 0 #000;
   }
   .hero h1 {
     font-size: 34px;
@@ -168,9 +183,9 @@
     gap: 14px;
   }
   body.theme-brutalist .setup-card {
-    border: 3px solid #111;
+    border: 3px solid #000;
     border-radius: 4px;
-    box-shadow: 5px 5px 0 #111;
+    box-shadow: 5px 5px 0 #000;
   }
 
   .label {
@@ -215,9 +230,9 @@
     box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.25);
   }
   body.theme-brutalist .dial-center {
-    background: #fffdf7;
-    border: 3px solid #111;
-    box-shadow: 3px 3px 0 #111;
+    background: #181614;
+    border: 3px solid #000;
+    box-shadow: 3px 3px 0 #000;
   }
   .dial-num {
     font-size: 38px;
@@ -257,7 +272,7 @@
     transition: transform .1s ease, background .15s ease, color .15s ease;
   }
   body.theme-brutalist .pill {
-    border: 2.5px solid #111;
+    border: 2.5px solid #000;
     border-radius: 4px;
     text-transform: uppercase;
     font-weight: 800;
@@ -270,8 +285,8 @@
     border-color: var(--accent);
   }
   body.theme-brutalist .pill.active {
-    border-color: #111;
-    box-shadow: 2px 2px 0 #111;
+    border-color: #000;
+    box-shadow: 2px 2px 0 #000;
   }
 
   .play-btn {
@@ -290,9 +305,9 @@
   body.theme-brutalist .play-btn {
     background: #d94f1c;
     color: #fffdf7;
-    border: 3px solid #111;
+    border: 3px solid #000;
     border-radius: 4px;
-    box-shadow: 5px 5px 0 #111;
+    box-shadow: 5px 5px 0 #000;
   }
   .play-btn:active { transform: scale(.98); }
 
@@ -340,7 +355,7 @@
     justify-content: center;
   }
   body.theme-brutalist .brand-icon {
-    border: 2px solid #111;
+    border: 2px solid #000;
     border-radius: 4px;
   }
 
@@ -361,10 +376,10 @@
     white-space: nowrap;
   }
   body.theme-brutalist .stat-pill {
-    border: 2px solid #111;
+    border: 2px solid #000;
     border-radius: 4px;
-    background: #111;
-    color: #fffdf7;
+    background: #2e2a26;
+    color: #f2e5ce;
     font-weight: 800;
   }
 
@@ -382,9 +397,9 @@
     font-size: 18px;
   }
   body.theme-brutalist .icon-btn {
-    border: 2.5px solid #111;
+    border: 2.5px solid #000;
     border-radius: 4px;
-    box-shadow: 2px 2px 0 #111;
+    box-shadow: 2px 2px 0 #000;
   }
   .icon-btn:active { transform: scale(.93); }
 
@@ -400,18 +415,9 @@
   }
   body.theme-brutalist .strip {
     background: var(--surface);
-    border: 2.5px solid #111;
+    border: 2.5px solid #000;
     border-radius: 4px;
-    box-shadow: 3px 3px 0 #111;
-  }
-  body.theme-brutalist .strip.turn-strip {
-    background: var(--accent);
-    color: #fffdf7;
-  }
-  body.theme-brutalist .strip.turn-strip .p-name,
-  body.theme-brutalist .strip.turn-strip .p-sub,
-  body.theme-brutalist .strip.turn-strip .cap-group {
-    color: #fffdf7;
+    box-shadow: 3px 3px 0 #000;
   }
 
   .player {
@@ -432,18 +438,14 @@
     transition: box-shadow .18s ease, border-color .18s ease;
   }
   body.theme-brutalist .avatar {
-    border: 2.5px solid #111;
+    border: 2.5px solid #000;
     border-radius: 4px;
   }
-  .avatar.black { background: #191b18; color: #f3f1e7; }
-  .avatar.white { background: #f3f1e7; color: #191b18; }
+  .avatar.black { background: #141210; color: #f2e5ce; }
+  .avatar.white { background: #f2e5ce; color: #141210; }
   .avatar.active-turn {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px rgba(130, 163, 95, 0.28);
-  }
-  body.theme-brutalist .avatar.active-turn {
-    border-color: #111;
-    box-shadow: none;
   }
   .p-name { font-size: 14px; font-weight: 800; color: var(--text); }
   body.theme-brutalist .p-name { text-transform: uppercase; letter-spacing: .5px; }
@@ -476,7 +478,7 @@
     margin-left: 2px;
   }
   body.theme-brutalist .mat-score {
-    background: #111;
+    background: #d94f1c;
     color: #fffdf7;
     border-radius: 3px;
   }
@@ -490,9 +492,9 @@
     box-shadow: 0 22px 48px rgba(0, 0, 0, 0.52);
   }
   body.theme-brutalist .board-frame {
-    border: 3.5px solid #111;
+    border: 3.5px solid #000;
     border-radius: 4px;
-    box-shadow: 5px 5px 0 #111;
+    box-shadow: 5px 5px 0 #000;
   }
   .board {
     display: grid;
@@ -607,9 +609,9 @@
     transition: transform .1s ease, opacity .15s ease;
   }
   body.theme-brutalist .act-btn {
-    border: 2.5px solid #111;
+    border: 2.5px solid #000;
     border-radius: 4px;
-    box-shadow: 3px 3px 0 #111;
+    box-shadow: 3px 3px 0 #000;
     text-transform: uppercase;
     font-weight: 800;
     font-size: 13px;
@@ -620,7 +622,7 @@
     color: var(--accent-ink);
     border-color: var(--accent);
   }
-  body.theme-brutalist .act-btn.result-btn { border-color: #111; }
+  body.theme-brutalist .act-btn.result-btn { border-color: #000; }
   .act-btn:active:not(:disabled) { transform: scale(.96); }
   .act-btn:disabled { opacity: 0.36; cursor: not-allowed; }
 
@@ -647,9 +649,9 @@
     text-align: center;
   }
   body.theme-brutalist .modal {
-    border: 3px solid #111;
+    border: 3px solid #000;
     border-radius: 4px;
-    box-shadow: 6px 6px 0 #111;
+    box-shadow: 6px 6px 0 #000;
   }
   .modal h2 {
     font-family: Georgia, serif;
@@ -682,7 +684,7 @@
     cursor: pointer;
   }
   body.theme-brutalist .m-btn {
-    border: 2.5px solid #111;
+    border: 2.5px solid #000;
     border-radius: 4px;
     text-transform: uppercase;
     font-weight: 800;
@@ -693,7 +695,7 @@
     color: var(--accent-ink);
     border-color: var(--accent);
   }
-  body.theme-brutalist .m-btn.primary { border-color: #111; box-shadow: 3px 3px 0 #111; }
+  body.theme-brutalist .m-btn.primary { border-color: #000; box-shadow: 3px 3px 0 #000; }
 
   /* Rating Pop-up */
   .rating-scores {
@@ -709,7 +711,7 @@
     background: var(--surface-2);
   }
   body.theme-brutalist .r-box {
-    border: 2.5px solid #111;
+    border: 2.5px solid #000;
     border-radius: 4px;
   }
   .r-side { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
@@ -726,10 +728,10 @@
     margin-bottom: 16px;
   }
   body.theme-brutalist .r-bar {
-    border: 2px solid #111;
+    border: 2px solid #000;
     border-radius: 2px;
   }
-  .r-fill-w { background: #f3f1e7; height: 100%; transition: width .25s ease; }
+  .r-fill-w { background: #f2e5ce; height: 100%; transition: width .25s ease; }
   .r-fill-b { background: #d94f1c; height: 100%; flex: 1; }
   body:not(.theme-brutalist) .r-fill-b { background: #4c5b3e; }
 
@@ -747,7 +749,7 @@
     padding: 6px;
     cursor: pointer;
   }
-  body.theme-brutalist .promo-btn { border: 2.5px solid #111; border-radius: 4px; }
+  body.theme-brutalist .promo-btn { border: 2.5px solid #000; border-radius: 4px; }
 </style>
 </head>
 <body>
@@ -806,7 +808,6 @@
           <span class="stat-pill" id="movePill">M0</span>
           <span class="stat-pill" id="timerPill">00:00</span>
           <button class="icon-btn" id="ratingBtn" aria-label="Position Rating" title="Rating">
-            <!-- Minimal premium inline SVG bar-chart icon -->
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
               <line x1="6" y1="18" x2="6" y2="12"></line>
               <line x1="12" y1="18" x2="12" y2="6"></line>
@@ -961,7 +962,7 @@ let currentTheme = localStorage.getItem('chess_theme') || 'classic';
 function applyTheme(theme) {
   currentTheme = theme === 'brutalist' ? 'brutalist' : 'classic';
   document.body.classList.toggle('theme-brutalist', currentTheme === 'brutalist');
-  document.getElementById('metaTheme').setAttribute('content', currentTheme === 'brutalist' ? '#f4efe6' : '#1c1f1b');
+  document.getElementById('metaTheme').setAttribute('content', currentTheme === 'brutalist' ? '#181614' : '#1c1f1b');
   localStorage.setItem('chess_theme', currentTheme);
   drawDial();
 }
@@ -983,7 +984,6 @@ function initAudio() {
 }
 
 function playSound(type = 'move') {
-  // Fast non-blocking vibration (avoids Capacitor bridge lag)
   if (navigator.vibrate) {
     try {
       if (type === 'capture') navigator.vibrate(14);
@@ -1010,7 +1010,6 @@ function playSound(type = 'move') {
       return;
     }
 
-    // Crisp wooden noise transient
     const bufLen = Math.floor(audioCtx.sampleRate * (type === 'capture' ? 0.045 : 0.028));
     const buf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
     const data = buf.getChannelData(0);
@@ -1029,7 +1028,6 @@ function playSound(type = 'move') {
     noise.connect(filter); filter.connect(ng); ng.connect(audioCtx.destination);
     noise.start(now);
 
-    // Warm hollow wood body thud
     const o = audioCtx.createOscillator(), g = audioCtx.createGain();
     o.type = 'triangle';
     o.frequency.setValueAtTime(type === 'capture' ? 190 : 280, now);
@@ -1070,9 +1068,9 @@ function drawDial() {
   const activeAng = startAng + (aiLevel - 1) * step;
 
   const isBrut = currentTheme === 'brutalist';
-  const trackColor = isBrut ? '#111111' : 'rgba(238,238,210,0.16)';
+  const trackColor = isBrut ? '#000000' : 'rgba(238,238,210,0.16)';
   const accentColor = isBrut ? '#d94f1c' : '#82a35f';
-  const dotBg = isBrut ? '#fffdf7' : '#2f342d';
+  const dotBg = isBrut ? '#2e2a26' : '#2f342d';
 
   const describeArc = (a1, a2) => {
     const p1 = polar(cx, cy, r, a1);
@@ -1092,7 +1090,7 @@ function drawDial() {
     const ang = startAng + (i - 1) * step;
     const pt = polar(cx, cy, r, ang);
     const isActive = i === aiLevel;
-    html += `<circle cx="${pt.x}" cy="${pt.y}" r="${isActive ? 11 : 6.5}" fill="${isActive ? accentColor : dotBg}" stroke="${isBrut ? '#111' : (isActive ? '#f3f1e7' : 'rgba(238,238,210,0.35)')}" stroke-width="${isBrut ? 2.5 : 1.5}"/>`;
+    html += `<circle cx="${pt.x}" cy="${pt.y}" r="${isActive ? 11 : 6.5}" fill="${isActive ? accentColor : dotBg}" stroke="${isBrut ? '#f2e5ce' : (isActive ? '#f3f1e7' : 'rgba(238,238,210,0.35)')}" stroke-width="${isBrut ? 2 : 1.5}"/>`;
   }
 
   dialSvg.innerHTML = html;
@@ -1237,7 +1235,6 @@ function aiMove() {
 
     let chosen;
     if (aiLevel === 1) {
-      // Lvl 1 · Beginner: Depth 0, 65% capture bias
       const caps = moves.filter(m => m.captured);
       chosen = (caps.length && Math.random() < 0.65)
         ? caps[Math.floor(Math.random() * caps.length)]
